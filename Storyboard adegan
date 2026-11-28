@@ -1,0 +1,37 @@
+1. Hook & Auto-Save (00:00 – 00:09,620)
+00:00,000 – 00:02,380 (#1) — "Pernah enggak lihat kucing jatuh dari tempat tinggi?"
+Kamera & Lingkungan: Medium shot setinggi mata kucing di atas tepi meja/rak kayu tinggi dengan latar ruangan hangat; cahaya rim light tipis memisahkan bulu oranye-putih (roughness 0.75) dari background.
+Gerak Rig: Kucing duduk/berdiri tegak (y ≈ 0.0 di permukaan meja), Idle_TailSway jalan pelan, head menoleh ke arah kamera dan ear_L/ear_R berkedut penasaran.
+00:02,680 – 00:06,680 (#2) — "Tapi, bukannya panik, dia malah bisa muter badan dan mendarat pakai kaki."
+Kamera & Lingkungan: Tracking / dynamic wide-to-medium shot mengikuti kucing meluncur turun dari ketinggian ke lantai bawah dengan shallow depth of field dan sorotan tajam di eye (roughness 0.2).
+Gerak Rig: root/pelvis turun ke posisi terbalik lalu memutar poros tubuh (spine -> chest), kaki depan/belakang menata posisi hingga paw dan toe mendarat empuk di lantai (y ≈ 0.0).
+00:07,000 – 00:09,620 (#3) — "Lah, ini kucing apa punya fitur auto-save?"
+Kamera & Lingkungan: Push-in cepat ke close-up wajah kucing pas sudah mendarat di lantai, memunculkan efek visual subtle ala "AUTO-SAVE" di sudut layar tanpa menutupi kucing.
+Gerak Rig: head menengadah sedikit ke kamera, ear_L/ear_R tegak waspada, jaw membuka tipis seperti ekspresi tengil.
+2. Mekanisme Righting Reflex (00:10,320 – 00:34,040)
+00:10,320 – 00:15,620 (#4–#5) — "Tenang, itu bukan sulap. Kucing punya refleks khusus yang disebut righting reflex."
+Kamera & Lingkungan: Medium close-up bersih di lantai ruangan; pencahayaan key light lembut menonjolkan tekstur matte warna orange dan white serta kilau black (roughness 0.25) di hidung/detail.
+Gerak Rig: Postur santai kembali stabil, Idle_TailSway (tail_02–tail_09) mengayun tenang mengikuti ritme penjelasan.
+00:15,960 – 00:24,220 (#6–#8) — "Begitu tubuhnya mulai jatuh dalam posisi terbalik, kucing bisa dengan cepat memutar bagian kepalanya, lalu tubuhnya ikut menyesuaikan posisi."
+Kamera & Lingkungan: Side / three-quarter slow-motion shot di udara (latar netral/studio atau room kabur) agar pergerakan tiap bagian tubuh terbaca jelas.
+Gerak Rig: Fase 1 gerak: neck dan head berputar lebih dulu menstabilkan pandangan, lalu spine mulai menyusul melintir halus.
+00:24,520 – 00:34,040 (#9–#11) — "Bagian depan tubuhnya berputar lebih dulu, sementara bagian belakang ikut menyesuaikan. Hasilnya, dalam waktu singkat kaki kucing bisa mengarah ke bawah."
+Kamera & Lingkungan: Dynamic tilt-down dari sudut agak atas ke bawah mengikuti arah jatuh kucing menuju lantai.
+Gerak Rig: Fase 2 gerak: chest dan tungkai depan berputar duluan, disusul pelvis, tungkai belakang, serta ayunan ekor (tail_01–tail_09) hingga seluruh kaki mengarah ke bawah siap mendarat.
+3. Kontras Manusia vs Kucing (00:34,280 – 00:42,080)
+00:34,280 – 00:37,240 (#12–#13) — "Jadi kalau manusia jatuh... Aaaa!"
+Kamera & Lingkungan: Cut cepat ke shot komedi (bisa split-screen atau cutaway kocak) menggambarkan kepanikan jatuh bebas manusia.
+Gerak Rig: Kucing di frame pendamping/sudut bereaksi kaget singkat (ear_L/ear_R menjentik ke belakang, head menoleh cepat).
+00:37,880 – 00:42,080 (#14–#15) — "Kucing malah kayak, 'Santai, bos. Sistem pendaratan aktif.'"
+Kamera & Lingkungan: Medium shot kucing berdiri santai di lantai dengan rim light hangat dan depth of field lembut.
+Gerak Rig: chest sedikit membusung percaya diri, head rileks, jaw bergerak selaras kalimat, Idle_TailSway santai.
+4. Peringatan Keselamatan & Punchline Penutup (00:42,460 – 01:09,320)
+00:42,460 – 00:55,140 (#16–#19) — "Tapi jangan salah, ini bukan berarti kucing kebal jatuh. Jatuh dari ketinggian tetap bisa bikin kucing cedera, bahkan parah. Jadi jangan pernah sengaja menjatuhkan atau mengetes refleks kucing."
+Kamera & Lingkungan: Medium shot lebih serius dengan pencahayaan lebih merata dan framing stabil; kucing duduk manis di lantai (y ≈ 0.0).
+Gerak Rig: Gerakan lebih kalem dan terkontrol di neck/head serta ear_L/ear_R, Idle_TailSway pelan tanpa gerakan berlebihan.
+00:55,340 – 01:04,900 (#20–#22) — "Jadi kalau kucing jatuh dan berhasil mendarat pakai kaki, bukan berarti dia punya delapan nyawa. Dia cuma punya refleks yang keren."
+Kamera & Lingkungan: Medium close-up dengan sorotan mata yang hidup (eye roughness 0.2) dan latar belakang bersih.
+Gerak Rig: head mengangguk ringan (neck) untuk menegaskan poin, ekor mengayun pelan (tail_02–tail_09).
+01:05,220 – 01:09,320 (#23) — "Kalau kita, ya tinggal berharap lantainya yang punya refleks."
+Kamera & Lingkungan: Pull-back pelan ke medium-wide shot menampakkan kucing berdiri di atas lantai dengan space bersih untuk subtitle/outro.
+Gerak Rig: Ekspresi pasrah-lucu (head sedikit miring, jaw membuka tipis di akhir kalimat), lalu Idle_TailSway menutup adegan.
