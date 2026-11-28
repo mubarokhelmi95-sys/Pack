@@ -94,6 +94,10 @@ function buildWorld() {
   addL(Mh, Mx.box, [1.8, .85, hd + .9], [1.5, .06, .4], wood); addL(Mh, Mx.box, [1.2, .68, hd + .9], [.06, .34, .36], wood); addL(Mh, Mx.box, [2.4, .68, hd + .9], [.06, .34, .36], wood);
   // sign board
   addL(Mh, Mx.box, [-1.2, 2.55, hd + .12], [1.8, .42, .05], { mode: 15, col: [.35, .24, .14, 1], rough: .7 }); PROPS[PROPS.length - 1].decal = true;
+  // roadside sign board (watermark), faces the main camera axis
+  { const sx = -2.2, sz = -4.3, ry = .12, wood2 = { mode: 2, col: [.42, .29, .17, 1], tile: 3, rough: .85, wetAff: .9 };
+    for (const dx of [-.72, .72]) addP(Mx.box, [sx + Math.cos(ry) * dx, 1.15, sz - Math.sin(ry) * dx], ry, [.09, 2.3, .09], wood2);
+    addP(Mx.box, [sx, 2.05, sz + .03], ry, [1.75, .5, .06], { mode: 15, col: [.36, .24, .13, 1], rough: .75 }); PROPS[PROPS.length - 1].decal = true; }
   // palms
   const palmPos = [[5.4, -7.5, .06, 8.5, .22], [8.2, -13, .1, 9.6, .18], [-3.2, -19, .3, 9.0, .26], [11.5, -3.5, .8, 8.0, .3], [-13, -5.5, .5, 9.5, .2], [-5.2, -7.2, 1.2, 7.5, .16], [14.5, -10, 2.2, 10, .2], [2.0, -24, 1.0, 10, .15]];
   palmPos.forEach(([x, z, sd, h, lean], i) => { const pm = buildPalm(sd * 10 + i, h, lean); addP(pm.trunk, [x, 0, z], i * .7, [1, 1, 1], { mode: 4, col: [.42, .34, .26, 1], rough: .95 }, true); addP(pm.fronds, [x, 0, z], i * .7, [1, 1, 1], { mode: 5, col: [.10, .26, .07, 1], two: 1, sway: 1, wetAff: .9 }, true); });

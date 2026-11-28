@@ -215,7 +215,7 @@ const FS_MAIN = GLSL_COMMON + `
 precision highp float; precision highp sampler2DShadow;
 in vec3 vW; in vec3 vN; in vec3 vO; in vec2 vUV; out vec4 o;
 uniform vec3 u_cam, u_sunDir, u_sunCol, u_skyTop, u_skyHor, u_skyAmb, u_gnd, u_fogCol; uniform float u_fog, u_wet, u_storm, u_time, u_rain, u_spots;
-uniform mat4 u_shM; uniform sampler2DShadow u_sh; uniform sampler2D u_soil; uniform sampler2D u_grassT; uniform float u_shTexel;
+uniform mat4 u_shM; uniform sampler2DShadow u_sh; uniform sampler2D u_soil; uniform sampler2D u_grassT; uniform sampler2D u_decal; uniform float u_shTexel;
 uniform int u_mode; uniform vec4 u_col; uniform vec3 u_col2; uniform float u_rough, u_metal, u_sss, u_wetAff, u_tile, u_two, u_emis, u_noiseAmt;
 uniform int u_cls;
 vec3 skyCol(vec3 d, bool clouds){
@@ -331,6 +331,11 @@ void main(){
     float n=fbm(vO.xz*6.+vO.y*3.); float m=fbm3(vW.xz*20.); alb=u_col.rgb*(.55+.8*n)*(.85+.3*m); rough=.9; wetAff=1.; ao=.6+.4*n;
   } else if(u_mode==13){ // metal
     alb=u_col.rgb; rough=.35; metal=.8; wetAff=.5;
+  } else if(u_mode==15){ // sign board: wood + text decal on front (+z local) face
+    vec2 uv=vUV; float grain=fbm3(vec2(uv.x*7.,uv.y*34.)); alb=u_col.rgb*(.72+.42*grain); rough=.75; wetAff=.9;
+    if(vO.z>.49){ vec4 dc=texture(u_decal,vec2(uv.x,1.-uv.y)); alb=mix(alb,dc.rgb*.92,dc.a); float fr=min(min(uv.x,1.-uv.x)*4.,min(uv.y,1.-uv.y)); alb*=mix(.5,1.,smoothstep(.0,.07,fr)); rough=mix(rough,.6,dc.a); }
+  } else if(u_mode==16){ // soil block top surface
+    vec4 s1=texture(u_soil,vW.xz*.9), s2=texture(u_soil,vW.xz*3.1+.3); alb=mix(s1.rgb,s2.rgb,.4)*.85; rough=.92; wetAff=0.; ao=.75+.25*s1.a;
   } else if(u_mode==14){ // glass window (dark with sky reflection)
     alb=vec3(.02,.03,.04); rough=.04; metal=.0;
   } else {
