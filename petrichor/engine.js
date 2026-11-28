@@ -435,7 +435,7 @@ void main(){ float fg=1.-exp(-vDist*u_fog*(1.+u_rain*.7)); fg=clamp(fg*exp(-max(
 // post
 const VS_FS = `layout(location=0) in vec2 aP; out vec2 vUv; void main(){ vUv=aP*.5+.5; gl_Position=vec4(aP,0.,1.); }`;
 const FS_BRIGHT = `precision highp float; in vec2 vUv; out vec4 o; uniform sampler2D u_t; uniform float u_thr;
-void main(){ vec3 c=vec3(0.); vec2 px=1./vec2(textureSize(u_t,0)); for(int j=0;j<2;j++)for(int i=0;i<2;i++) c+=texture(u_t,vUv+(vec2(float(i),float(j))-.5)*px).rgb*.25; float l=max(c.r,max(c.g,c.b)); float k=max(l-u_thr,0.)/(l+1e-3); o=vec4(c*k,1.); }`;
+void main(){ vec3 c=vec3(0.); vec2 px=1./vec2(textureSize(u_t,0)); for(int j=0;j<2;j++)for(int i=0;i<2;i++) { vec3 s=texture(u_t,vUv+(vec2(float(i),float(j))-.5)*px).rgb; if(any(isnan(s))||any(isinf(s))||!(s.r>=0.&&s.g>=0.&&s.b>=0.)) s=vec3(0.); c+=min(s,vec3(64.))*.25; } float l=max(c.r,max(c.g,c.b)); float k=max(l-u_thr,0.)/(l+1e-3); o=vec4(c*k,1.); }`;
 const FS_BLUR = `precision highp float; in vec2 vUv; out vec4 o; uniform sampler2D u_t; uniform vec2 u_dir;
 void main(){ vec3 c=texture(u_t,vUv).rgb*.2270270270; c+=(texture(u_t,vUv+u_dir*1.3846153846).rgb+texture(u_t,vUv-u_dir*1.3846153846).rgb)*.3162162162; c+=(texture(u_t,vUv+u_dir*3.2307692308).rgb+texture(u_t,vUv-u_dir*3.2307692308).rgb)*.0702702703; o=vec4(c,1.); }`;
 const FS_DOWN = `precision highp float; in vec2 vUv; out vec4 o; uniform sampler2D u_t;
@@ -446,11 +446,11 @@ float ign(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)
 vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
 float coc(float d){ return clamp(u_aper*abs(1./max(u_focus,.05)-1./max(d,.05))*28.,0.,14.); }
 void main(){
-  vec4 c0=texture(u_hdr,vUv); float d0=c0.a; float cc=coc(d0);
+  vec4 c0=texture(u_hdr,vUv); if(any(isnan(c0.rgb))||any(isinf(c0.rgb))) c0.rgb=vec3(0.); float d0=c0.a; float cc=coc(d0);
   vec3 col=c0.rgb; float wsum=1.;
   vec2 pxu=vUv/u_px; float rot=ign(pxu)*6.2831;
   if(cc>.35){ col=vec3(0.); wsum=0.;
-    for(int i=0;i<40;i++){ float fi=float(i)+.5; float r=sqrt(fi/40.); float a=fi*2.39996+rot; vec2 off=vec2(cos(a),sin(a))*r*cc; vec4 s=texture(u_hdr,vUv+off*u_px); float sc=coc(s.a); float rr=r*cc; float w=(sc+.5>=rr?1.:0.); if(s.a<d0 && sc<rr) w=0.; w=max(w,.001); col+=s.rgb*w; wsum+=w; }
+    for(int i=0;i<40;i++){ float fi=float(i)+.5; float r=sqrt(fi/40.); float a=fi*2.39996+rot; vec2 off=vec2(cos(a),sin(a))*r*cc; vec4 s=texture(u_hdr,vUv+off*u_px); if(any(isnan(s.rgb))||any(isinf(s.rgb))) s.rgb=vec3(0.); float sc=coc(s.a); float rr=r*cc; float w=(sc+.5>=rr?1.:0.); if(s.a<d0 && sc<rr) w=0.; w=max(w,.001); col+=s.rgb*w; wsum+=w; }
     col/=wsum; }
   // SSAO from depth
   float ao=0.; { float R=mix(.25,.9,clamp(d0/12.,0.,1.)); float rad=clamp(32./(d0+1.),4.,46.);
