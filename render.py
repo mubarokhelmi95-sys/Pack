@@ -10,7 +10,6 @@ Frame yang sudah ada dilewati, jadi aman dilanjutkan kalau job terhenti.
 Butuh: pip install playwright && playwright install --with-deps chromium ; ffmpeg.
 """
 import asyncio, functools, http.server, os, subprocess, sys, threading, time
-from playwright.async_api import async_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "frames")
@@ -40,6 +39,7 @@ def assemble():
 
 
 async def render(a, b):
+    from playwright.async_api import async_playwright  # lazy: --assemble tidak butuh playwright
     os.makedirs(OUT, exist_ok=True)
     srv, port = serve()
     async with async_playwright() as p:
